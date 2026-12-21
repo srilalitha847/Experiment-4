@@ -1,0 +1,310 @@
+/* 1. Design Tokens (Light Default) */
+:root {
+  --primary-color: #8b1e24;
+  --primary-hover: #6c151a;
+  --bg-color: #f4f6f9;
+  --card-bg: #ffffff;
+  --surface-subtle: #f9fafb;
+  --text-color: #182026;
+  --muted-text: #4f5d68;
+  --border-color: #d6dde5;
+  --accent-urgent: #b42318;
+  --accent-urgent-bg: #fef3f2;
+  --focus-ring: #0b57d0;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+
+  --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 14px 28px rgba(15, 23, 42, 0.12);
+  --theme-transition: background-color 260ms ease, color 260ms ease, border-color 260ms ease;
+}
+
+/* Dark Theme Override via Attribute */
+:root[data-theme="dark"] {
+  --primary-color: #e05a62;
+  --primary-hover: #f0767d;
+  --bg-color: #0f1419;
+  --card-bg: #171f27;
+  --surface-subtle: #1e2833;
+  --text-color: #eef2f6;
+  --muted-text: #a7b4c2;
+  --border-color: #2c3947;
+  --accent-urgent: #fda29b;
+  --accent-urgent-bg: #3b181b;
+  --focus-ring: #7ab3ff;
+
+  --shadow-card: 0 8px 22px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 16px 32px rgba(0, 0, 0, 0.45);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.55;
+  transition: var(--theme-transition);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 50;
+  background: var(--primary-color);
+  color: #ffffff;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100% - 2rem, 1140px);
+  margin-inline: auto;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  transition: var(--theme-transition);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-sm);
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-color);
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted-text);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.25rem 1rem;
+}
+
+.nav-list a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.35rem 0.55rem;
+  border-radius: var(--radius-sm);
+  transition: var(--theme-transition);
+}
+
+.nav-list a:hover {
+  background-color: var(--surface-subtle);
+  color: var(--primary-color);
+}
+
+.theme-btn {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--primary-color);
+  background-color: var(--primary-color);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 180ms ease, var(--theme-transition);
+}
+
+.theme-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* Hero */
+.hero {
+  padding-block: var(--space-lg) var(--space-md);
+}
+
+.hero h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted-text);
+}
+
+/* 2. Grid + Container Queries */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: var(--space-md);
+  padding-bottom: var(--space-lg);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dashboard-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  box-shadow: var(--shadow-card);
+  animation: cardEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 220ms ease, box-shadow 220ms ease, var(--theme-transition);
+}
+
+.dashboard-card:nth-child(2) { animation-delay: 60ms; }
+.dashboard-card:nth-child(3) { animation-delay: 120ms; }
+.dashboard-card:nth-child(4) { animation-delay: 180ms; }
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* 3. :has() Selector Styling */
+.dashboard-card:has(.badge-urgent) {
+  border-inline-start: 4px solid var(--accent-urgent);
+}
+
+.dashboard-card:has(.ack-checkbox:checked) {
+  background-color: var(--surface-subtle);
+  border-color: var(--primary-color);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--surface-subtle);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.badge-urgent {
+  background-color: var(--accent-urgent-bg);
+  color: var(--accent-urgent);
+  border-color: transparent;
+}
+
+.dashboard-card p {
+  margin: 0;
+  color: var(--muted-text);
+}
+
+.ack-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ack-checkbox {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--primary-color);
+}
+
+/* Container Query Adaptation */
+@container (min-width: 360px) {
+  .dashboard-card {
+    padding: 1.5rem;
+  }
+
+  .card-header h3 {
+    font-size: 1.22rem;
+  }
+}
+
+/* 4. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

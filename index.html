@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Campus Dashboard with CSS design tokens, light/dark mode, :has(), container queries, and accessible motion." />
+  <title>Smart Campus Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#dashboard-main">Skip to dashboard</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <span class="brand-mark" aria-hidden="true">KL</span>
+        <div>
+          <h1 class="brand-title">Smart Campus Dashboard</h1>
+          <p class="brand-subtitle">Unified Student Portal</p>
+        </div>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#clubs">Clubs</a></li>
+          <li><a href="#services">Services</a></li>
+        </ul>
+      </nav>
+
+      <button
+        id="theme-toggle"
+        class="theme-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="Switch to dark mode"
+      >
+        Dark Mode
+      </button>
+    </div>
+  </header>
+
+  <main id="dashboard-main" class="container">
+    <section id="home" class="hero" aria-labelledby="hero-heading">
+      <h2 id="hero-heading">Campus Overview</h2>
+      <p>Track upcoming events, active student organizations, urgent announcements, and campus utilities.</p>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Dashboard cards">
+      <article id="events" class="dashboard-card">
+        <div class="card-header">
+          <h3>Campus Events</h3>
+          <span class="badge">2 Today</span>
+        </div>
+        <p>Full-Stack Demo Day at 2:00 PM and Open-Source Lightning Talks at 4:30 PM.</p>
+        <label class="ack-row">
+          <input type="checkbox" class="ack-checkbox" />
+          <span>RSVP / Mark reviewed</span>
+        </label>
+      </article>
+
+      <article id="clubs" class="dashboard-card">
+        <div class="card-header">
+          <h3>Student Clubs</h3>
+          <span class="badge">Active</span>
+        </div>
+        <p>Web Engineering Guild, Robotics Collective, and Debate Society registration is open.</p>
+        <label class="ack-row">
+          <input type="checkbox" class="ack-checkbox" />
+          <span>Bookmark for semester</span>
+        </label>
+      </article>
+
+      <article class="dashboard-card" data-priority="urgent">
+        <div class="card-header">
+          <h3>Announcements</h3>
+          <span class="badge badge-urgent">Urgent</span>
+        </div>
+        <p>Library extended hours begin this week; ID card tap-in required after 9:00 PM.</p>
+        <label class="ack-row">
+          <input type="checkbox" class="ack-checkbox" />
+          <span>Acknowledge notice</span>
+        </label>
+      </article>
+
+      <article id="services" class="dashboard-card">
+        <div class="card-header">
+          <h3>Campus Services</h3>
+          <span class="badge">Online</span>
+        </div>
+        <p>Hostel maintenance tickets, health center slots, and shuttle live tracking.</p>
+        <label class="ack-row">
+          <input type="checkbox" class="ack-checkbox" />
+          <span>Service checked</span>
+        </label>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById("theme-toggle");
+    const savedTheme = localStorage.getItem("campus-theme");
+
+    const applyTheme = (theme) => {
+      root.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      toggleBtn.setAttribute("aria-pressed", String(isDark));
+      toggleBtn.textContent = isDark ? "Light Mode" : "Dark Mode";
+      toggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      localStorage.setItem("campus-theme", theme);
+    };
+
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme);
+    } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(nextTheme);
+    });
+  </script>
+</body>
+</html>
